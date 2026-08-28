@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { CheckIcon, SpinnerIcon } from '@/components/ui/Icons';
 import { cx } from '@/lib/format';
@@ -64,9 +65,9 @@ export function ContactForm() {
       <h2 className="heading-md text-xl">Send us a message</h2>
       <p className="body-text mt-2 text-sm">
         For bookings, the{' '}
-        <a href="/booking" className="text-gold underline-offset-4 hover:underline">
+        <Link href="/booking" className="text-gold underline-offset-4 hover:underline">
           booking page
-        </a>{' '}
+        </Link>{' '}
         is quicker.
       </p>
 
