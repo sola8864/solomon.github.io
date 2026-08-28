@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+  }
+
+  /* Keyboard focus stays clearly visible against the dark palette. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ink;
+  }
+
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.32em] text-gold;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl font-medium leading-[1.08] tracking-tight text-cream sm:text-5xl lg:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-3xl font-medium leading-tight text-cream sm:text-4xl;
+  }
+
+  .heading-md {
+    @apply font-display text-2xl font-medium leading-snug text-cream;
+  }
+
+  .body-text {
+    @apply text-[15px] leading-[1.75] text-cream-dim;
+  }
+
+  /* Gold hairline that fades out at both ends. */
+  .rule-gold {
+    @apply h-px w-full border-0;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.2em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold text-ink hover:bg-gold-light hover:shadow-[0_0_30px_-6px_rgba(201,162,39,0.6)];
+  }
+
+  .btn-outline {
+    @apply btn border border-gold/50 text-gold hover:border-gold hover:bg-gold/10;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink-line text-cream hover:border-gold/50 hover:text-gold;
+  }
+
+  .card {
+    @apply rounded-sm border border-ink-line bg-ink-soft transition-colors duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-gold/40;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-cream-dim;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-ink-line bg-ink px-4 py-3 text-[15px] text-cream placeholder:text-cream-dim/50 transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40;
+  }
+
+  .field-error {
+    @apply border-red-500/70 focus:border-red-500 focus:ring-red-500/30;
+  }
+
+  .error-text {
+    @apply mt-1.5 text-[13px] text-red-400;
+  }
+
+  /* Animated underline used by the header navigation. */
+  .nav-link {
+    @apply relative text-[12px] uppercase tracking-[0.18em] text-cream-dim transition-colors duration-300 hover:text-cream;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active='true']::after {
+    @apply w-full;
+  }
+
+  .nav-link[data-active='true'] {
+    @apply text-gold;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal. Elements start hidden and are un-hidden by an
+     IntersectionObserver, so nothing is stuck invisible without JS. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Faint diagonal weave, used behind hero and section breaks. */
+  .bg-weave {
+    background-image:
+      linear-gradient(135deg, rgba(201, 162, 39, 0.05) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(201, 162, 39, 0.05) 25%, transparent 25%);
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
